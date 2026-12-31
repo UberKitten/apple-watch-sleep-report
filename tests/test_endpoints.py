@@ -60,6 +60,24 @@ def test_index_renders(client: TestClient) -> None:
     assert "Upload" in r.text
 
 
+def test_install_assets(client: TestClient) -> None:
+    response = client.get("/manifest.webmanifest")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/manifest+json"
+    assets = {icon["src"]: icon["type"] for icon in response.json()["icons"]}
+    assets.update({
+        "/apple-touch-icon.png": "image/png",
+        "/favicon-16x16.png": "image/png",
+        "/favicon-32x32.png": "image/png",
+        "/favicon.ico": "image/x-icon",
+    })
+    for path, mime in assets.items():
+        asset = client.get(path)
+        assert asset.status_code == 200
+        assert asset.headers["content-type"] == mime
+    assert client.get("/missing.png").status_code == 404
+
+
 def test_meta_returns_null_before_ingest(client: TestClient) -> None:
     r = client.get("/api/meta")
     assert r.status_code == 200

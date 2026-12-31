@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sleep Report">
+  <title>Sleep Report</title>
+  <defs>
+    <clipPath id="__tile_clip"><rect width="512" height="512" rx="112"/></clipPath>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1b3a7a"/>
+      <stop offset="55%" stop-color="#10234d"/>
+      <stop offset="100%" stop-color="#09132b"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.48" cy="0.34" r="0.56">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#bae0ff"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#__tile_clip)">
+    
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#moonGlow)"/>
+    
+    <!-- crescent moon optically centered with stars -->
+    <path d="M 254 80 A 94 94 0 1 0 338 216 A 75 75 0 1 1 254 80 Z" fill="url(#moon)"/>
+    <!-- twin quiet night stars -->
+    <path d="M 362 104 Q 365 126 387 129 Q 365 132 362 154 Q 359 132 337 129 Q 359 126 362 104 Z" fill="#93c5fd"/>
+    <circle cx="396" cy="176" r="9" fill="#dbeafe" fill-opacity="0.82"/>
+    <!-- stepped actigraphy sleep-stage tracks (REM / Core / Deep) -->
+    <g>
+      <!-- subtle guide rails -->
+      <rect x="98" y="294" width="316" height="24" rx="12" fill="#ffffff" fill-opacity="0.08"/>
+      <rect x="98" y="338" width="316" height="24" rx="12" fill="#ffffff" fill-opacity="0.08"/>
+      <rect x="98" y="382" width="316" height="24" rx="12" fill="#ffffff" fill-opacity="0.08"/>
+      <!-- REM (sky cyan) -->
+      <rect x="138" y="294" width="84" height="24" rx="12" fill="#38bdf8"/>
+      <rect x="298" y="294" width="96" height="24" rx="12" fill="#38bdf8"/>
+      <!-- Core (bright cobalt) -->
+      <rect x="98" y="338" width="136" height="24" rx="12" fill="#60a5fa"/>
+      <rect x="252" y="338" width="162" height="24" rx="12" fill="#60a5fa"/>
+      <!-- Deep (soft indigo-periwinkle) -->
+      <rect x="166" y="382" width="144" height="24" rx="12" fill="#818cf8"/>
+    </g>
+  </g>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="rgba(147,197,253,0.18)" stroke-width="6"/>
+</svg>

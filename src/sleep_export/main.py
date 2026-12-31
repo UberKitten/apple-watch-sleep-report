@@ -35,6 +35,17 @@ logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 TEMPLATES_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
+_INSTALL_ASSETS = {
+    "manifest.webmanifest": "application/manifest+json",
+    "favicon.ico": "image/x-icon",
+    "icon.svg": "image/svg+xml",
+    "favicon-16x16.png": "image/png",
+    "favicon-32x32.png": "image/png",
+    "apple-touch-icon.png": "image/png",
+    "icon-192.png": "image/png",
+    "icon-512.png": "image/png",
+    "icon-maskable-512.png": "image/png",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -73,6 +84,15 @@ app = FastAPI(title="sleep-export", lifespan=lifespan)
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+async def _install_asset(request: Request) -> FileResponse:
+    name = request.url.path.rsplit("/", 1)[-1]
+    return FileResponse(STATIC_DIR / name, media_type=_INSTALL_ASSETS[name])
+
+
+for _name in _INSTALL_ASSETS:
+    app.add_api_route(f"/{_name}", _install_asset, include_in_schema=False)
 
 
 @app.get("/", response_class=HTMLResponse)
